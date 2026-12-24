@@ -1,0 +1,90 @@
+{
+  "$schema": "./node_modules/@effect/tsgo/oxlint-schema.json",
+  "extends": [
+    "./node_modules/@effect/tsgo/oxlint-presets/recommended.json"
+  ],
+  "options": {
+    "typeAware": true
+  },
+  "categories": {
+    "correctness": "off"
+  },
+  "jsPlugins": [
+    {
+      "name": "anti-slop-effect",
+      "specifier": "./tools/oxlint/anti-slop/effect.ts"
+    },
+    {
+      "name": "anti-slop",
+      "specifier": "./tools/oxlint/anti-slop/generic.ts"
+    },
+    {
+      "name": "effect",
+      "specifier": "oxlint-plugin-effect/plugin"
+    },
+    {
+      "name": "enfect",
+      "specifier": "@enfect/oxlint"
+    }
+  ],
+  "rules": {
+    "effecttsgo/catch-all-tag-dispatch-to-catch-tag": "error",
+    "effecttsgo/catch-if-tag-to-catch-tag": "error",
+    "effecttsgo/run-effect-inside-effect": "error",
+    "effecttsgo/experimental-api-usage": "warn",
+    "anti-slop-effect/no-unbounded-retry": "error",
+    "anti-slop-effect/require-cause-when-narrowing": "error",
+    "anti-slop-effect/throw-in-effect-gen": "error",
+    "anti-slop-effect/no-ordie-in-service-construction": "error",
+    "anti-slop-effect/no-service-parameters": "error",
+    "anti-slop-effect/prefer-yield-service": "error",
+    "anti-slop/no-reprovide-ambient-service": "error",
+    "effect/noSilentCatchAll": "error",
+    "effect/noEagerAcquire": "error",
+    "effect/noUnboundedConcurrency": "error",
+    "effect/noPerCallCacheConstruction": "error",
+    "effect/noRunCollectOnUnboundedStream": "error",
+    "enfect/effect-run-in-body": "error",
+    "enfect/prefer-redacted-config": "error"
+  },
+  "overrides": [
+    {
+      "files": [
+        "**/*.test.ts",
+        "**/*.test.tsx",
+        "**/*.spec.ts",
+        "**/*.spec.tsx",
+        "**/test/**",
+        "**/tests/**",
+        "**/__tests__/**"
+      ],
+      "rules": {
+        "anti-slop-effect/throw-in-effect-gen": "off",
+        "effect/noUnboundedConcurrency": "off",
+        "anti-slop-effect/no-unbounded-retry": "off",
+        "enfect/effect-run-in-body": "off"
+      }
+    },
+    {
+      "files": [
+        "**/main.ts",
+        "**/main.tsx",
+        "**/main.mts"
+      ],
+      "rules": {
+        "enfect/effect-run-in-body": "off"
+      }
+    }
+  ],
+  "ignorePatterns": [
+    "**/node_modules/**",
+    "**/dist/**",
+    "**/build/**",
+    "**/coverage/**",
+    "**/.next/**",
+    "**/.turbo/**",
+    "**/.stryker-tmp/**",
+    "tools/oxlint/**",
+    "scripts/**"
+  ]
+}

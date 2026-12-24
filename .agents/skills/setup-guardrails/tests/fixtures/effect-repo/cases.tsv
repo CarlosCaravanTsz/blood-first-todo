@@ -1,0 +1,44 @@
+# rule | kind | file (relative to the fixture repo)
+# blocked: the file must report an error from the rule. valid: the file must report no error and nothing from the rule.
+# idiom: official Effect / Effect UI code; the file must report no error. quiet: the file must report nothing from the rule.
+anti-slop-effect/no-unbounded-retry | blocked | src/blocked/no-unbounded-retry.ts
+anti-slop-effect/no-unbounded-retry | valid | src/valid/no-unbounded-retry.ts
+anti-slop-effect/require-cause-when-narrowing | blocked | src/blocked/require-cause-when-narrowing.ts
+anti-slop-effect/require-cause-when-narrowing | valid | src/valid/require-cause-when-narrowing.ts
+anti-slop-effect/throw-in-effect-gen | blocked | src/blocked/throw-in-effect-gen.ts
+anti-slop-effect/throw-in-effect-gen | valid | src/valid/throw-in-effect-gen.ts
+anti-slop-effect/no-ordie-in-service-construction | blocked | src/blocked/no-ordie-in-service-construction.ts
+anti-slop-effect/no-ordie-in-service-construction | valid | src/valid/no-ordie-in-service-construction.ts
+anti-slop-effect/no-service-parameters | blocked | src/blocked/no-service-parameters.ts
+anti-slop-effect/no-service-parameters | valid | src/valid/no-service-parameters.ts
+anti-slop-effect/prefer-yield-service | blocked | src/blocked/prefer-yield-service.ts
+anti-slop-effect/prefer-yield-service | valid | src/valid/prefer-yield-service.ts
+anti-slop/no-reprovide-ambient-service | blocked | src/blocked/no-reprovide-ambient-service.ts
+anti-slop/no-reprovide-ambient-service | valid | src/valid/no-reprovide-ambient-service.ts
+effect/noSilentCatchAll | blocked | src/blocked/noSilentCatchAll.ts
+effect/noSilentCatchAll | valid | src/valid/noSilentCatchAll.ts
+effect/noEagerAcquire | blocked | src/blocked/noEagerAcquire.ts
+effect/noEagerAcquire | valid | src/valid/noEagerAcquire.ts
+effect/noUnboundedConcurrency | blocked | src/blocked/noUnboundedConcurrency.ts
+effect/noUnboundedConcurrency | valid | src/valid/noUnboundedConcurrency.ts
+effect/noPerCallCacheConstruction | blocked | src/blocked/noPerCallCacheConstruction.ts
+effect/noPerCallCacheConstruction | valid | src/valid/noPerCallCacheConstruction.ts
+effect/noRunCollectOnUnboundedStream | blocked | src/blocked/noRunCollectOnUnboundedStream.ts
+effect/noRunCollectOnUnboundedStream | valid | src/valid/noRunCollectOnUnboundedStream.ts
+enfect/effect-run-in-body | blocked | src/blocked/effect-run-in-body.ts
+enfect/effect-run-in-body | valid | src/valid/effect-run-in-body.ts
+enfect/prefer-redacted-config | blocked | src/blocked/prefer-redacted-config.ts
+enfect/prefer-redacted-config | valid | src/valid/prefer-redacted-config.ts
+effecttsgo/catch-all-tag-dispatch-to-catch-tag | blocked | src/blocked/catch-all-tag-dispatch-to-catch-tag.ts
+effecttsgo/catch-all-tag-dispatch-to-catch-tag | valid | src/valid/catch-all-tag-dispatch-to-catch-tag.ts
+effecttsgo/catch-if-tag-to-catch-tag | blocked | src/blocked/catch-if-tag-to-catch-tag.ts
+effecttsgo/catch-if-tag-to-catch-tag | valid | src/valid/catch-if-tag-to-catch-tag.ts
+effecttsgo/run-effect-inside-effect | blocked | src/blocked/run-effect-inside-effect.ts
+effecttsgo/run-effect-inside-effect | valid | src/valid/run-effect-inside-effect.ts
+enfect/effect-run-in-body | blocked | src/blocked/run-fork-outside-entry.ts
+- | idiom | src/main.ts
+- | idiom | src/Greeter.ts
+- | idiom | src/Greeter.test.ts
+- | idiom | src/ui/Root.ts
+- | idiom | src/ui/Page.ts
+effecttsgo/experimental-api-usage | quiet | src/ui/Page.ts
